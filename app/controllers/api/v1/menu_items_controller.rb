@@ -1,4 +1,7 @@
 class Api::V1::MenuItemsController < ApplicationController
+  include CurrentUserConcern
+  before_action :require_login, only: %i[ create update destroy ]
+  before_action :require_admin, only: %i[ create update destroy ]
   before_action :set_menu_item, only: %i[ show edit update destroy ]
 
   # GET /menu_items or /menu_items.json
