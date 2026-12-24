@@ -4,8 +4,10 @@ Rails.application.routes.draw do
     namespace :v1 do
       resources :menu_items, only: [:index, :show, :create, :update, :destroy]
       resources :users, only: [:create]
+      resources :orders, only: [:create]
       namespace :admin do
         resources :menu_items, only: [:index, :show, :create, :update, :destroy]
+        resources :orders, only: [:index]
       end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
