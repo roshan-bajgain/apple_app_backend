@@ -2,6 +2,9 @@ module Api
     module V1
       module Admin
         class MenuItemsController < ApplicationController
+            include CurrentUserConcern
+            before_action :require_login, only: [:create, :update, :destroy]
+            before_action :require_admin, only: [:create, :update, :destroy]
             before_action :set_menu_item, only: [:update, :destroy]
 
             def index
@@ -19,7 +22,7 @@ module Api
             end
         
             def update 
-                if menu_item.update(menu_item_params)
+                if @menu_item.update(menu_item_params)
                     render json: @menu_item
                 else 
                     render json: @menu_item.errors, status: :unprocessable_entity
