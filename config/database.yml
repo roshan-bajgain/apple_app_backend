@@ -82,3 +82,5 @@ production:
   database: apple_app_backend_production
   username: apple_app_backend
   password: <%= ENV["APPLE_APP_BACKEND_DATABASE_PASSWORD"] %>
+  # Lets migrations run through a connection pooler such as Neon's.
+  advisory_locks: false
