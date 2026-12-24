@@ -48,3 +48,10 @@ Give a ⭐️ if you like this project!
 ## Acknowledgments
 
 - Inspiration: College Project
+
+## Hosting the live demo
+
+- `render.yaml` hosts this API on Render's free plan. Open <https://render.com/deploy?repo=https://github.com/roshan-bajgain/apple_app_backend> and fill in `DATABASE_URL` (a Neon connection string), `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+- The first start creates the tables, the starter products and the admin account.
+- The free plan wipes uploaded files on every restart. Pictures of the starter products are put back; pictures added later are lost.
+- The front end's `vercel.json` forwards API requests to `https://roshan-apple-shop-api.onrender.com`. Update it there if this service gets another address.
